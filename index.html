@@ -223,36 +223,45 @@
 
     // Floating wishes
     function tampilkanWishes() {
-      const card = document.querySelector('.card');
-      const cardRect = card.getBoundingClientRect();
+  const card = document.querySelector('.card');
+  const cardRect = card.getBoundingClientRect();
 
-      for (let i = 0; i < 25; i++) { 
-        const wish = document.createElement("div");
-        wish.classList.add("wish");
-        wish.textContent = wishes[Math.floor(Math.random() * wishes.length)];
+  for (let i = 0; i < 25; i++) {
+    const wish = document.createElement("div");
+    wish.classList.add("wish");
+    wish.textContent = wishes[Math.floor(Math.random() * wishes.length)];
 
-        let x, y;
-        let tries = 0;
-        do {
-          x = Math.random() * window.innerWidth;
-          y = Math.random() * window.innerHeight;
-          tries++;
-        } while (
-          x > cardRect.left - 150 &&
-          x < cardRect.right + 150 &&
-          y > cardRect.top - 100 &&
-          y < cardRect.bottom + 100 &&
-          tries < 100
-        );
+    let x, y;
+    let tries = 0;
 
-        wish.style.left = `${x}px`;
-        wish.style.top = `${y}px`;
-        wish.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+    // Biar makin jauh dari tengah
+    do {
+      x = Math.random() * window.innerWidth;
+      y = Math.random() * window.innerHeight;
+      tries++;
+    } while (
+      x > cardRect.left - 200 &&   // jarak kiri lebih jauh
+      x < cardRect.right + 350 &&  // jarak kanan lebih jauh
+      y > cardRect.top - 250 &&    // jarak atas lebih jauh
+      y < cardRect.bottom + 250 && // jarak bawah lebih jauh
+      tries < 400
+    );
 
-        document.body.appendChild(wish);
-        setTimeout(() => wish.remove(), 6000);
-      }
-    }
+    // Pastikan tetap di layar dan nggak terlalu menumpuk
+    if (x < 50) x = 50;
+    if (x > window.innerWidth - 300) x = window.innerWidth - 300;
+    if (y < 50) y = 50;
+    if (y > window.innerHeight - 50) y = window.innerHeight - 50;
+
+    wish.style.left = `${x}px`;
+    wish.style.top = `${y}px`;
+    wish.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+
+    document.body.appendChild(wish);
+    setTimeout(() => wish.remove(), 6000);
+  }
+}
+
 
     function cekUlangTahun() {
       const input = document.getElementById("tanggalInput").value;
