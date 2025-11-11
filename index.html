@@ -127,7 +127,7 @@
     </div>
   </div>
 
-  <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8f05c74189.mp3?filename=happy-birthday-14293.mp3"></audio>
+  <audio id="music" src="Maju Bersama Sahabat Adira Song - Adira Finance.mp3"></audio>
   <canvas id="confetti"></canvas>
 
   <script>
@@ -262,26 +262,33 @@
   }
 }
 
+function cekUlangTahun() {
+  const input = document.getElementById("tanggalInput").value;
+  const notifBenar = document.getElementById("notifBerhasil");
+  const notifSalah = document.getElementById("notifGagal");
+  const music = document.getElementById("music");
 
-    function cekUlangTahun() {
-      const input = document.getElementById("tanggalInput").value;
-      const notifBenar = document.getElementById("notifBerhasil");
-      const notifSalah = document.getElementById("notifGagal");
+  notifBenar.style.display = "none";
+  notifSalah.style.display = "none";
 
-      notifBenar.style.display = "none";
-      notifSalah.style.display = "none";
+  if (input === ulangTahunAdira) {
+    notifBenar.style.display = "block";
 
-      if (input === ulangTahunAdira) {
-        notifBenar.style.display = "block";
-        music.play();
-        startConfetti();
-        tampilkanWishes();
-      } else {
-        notifSalah.style.display = "block";
-        music.pause();
-        music.currentTime = 0;
-      }
-    }
+    // Pastikan musik dimulai dari detik ke-30
+    music.currentTime = 45;
+    music.play().catch(err => {
+      console.log("Browser menolak autoplay:", err);
+      alert("Klik tombol 'Cek' lagi untuk memulai musik 🎵");
+    });
+
+    startConfetti();
+    tampilkanWishes();
+  } else {
+    notifSalah.style.display = "block";
+    music.pause();
+    music.currentTime = 0;
+  }
+}
   </script>
 </body>
 </html>
